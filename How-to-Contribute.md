@@ -1,3 +1,7 @@
+# Overview
+
+This page highlights important processes and info on how to contribute to the site.
+
 ## Images on this website
 
 Most images on the site should be compressed. I recommend including the original somewhere though so if/when we need to do something
