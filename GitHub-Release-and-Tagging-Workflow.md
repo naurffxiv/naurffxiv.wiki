@@ -1,5 +1,3 @@
-# GitHub Release and Tagging Workflow
-
 ## TL;DR
 
 - All development is merged into `dev`.  
