@@ -147,7 +147,16 @@ TL;DR
 - Use https://squoosh.app/ to compress
   - Try to compress to `.avif`
   - Quality anywhere around 50-75 is fine
-  - Resize image to maximum image size (Images for MDX pages are about 761px, an even 800px width is fine)
+  - (Crop if applicable) Resize image to maximum image size (Images for MDX pages are about 761px, an even 800px width is fine)
     - Remember to keep aspect ratio
+
+Good to know:
+Homepage cards are 200px in height
+Encounter page banners are 230px in height
+If we want to crop a 2560x1440 image to slightly larger than what's needed for the 2 above (let's say we want to end with a width of 1000px)
+We would crop first, then resize and compress the image. We can get the height to crop the original image to with the following equation:
+`originalWidth / goalWidth * goalHeight = croppedHeight`
+`2560 / 1000 * 250 = 640`
+So we should crop the height of the original picture to 640px, then resize and compress so that the width is 1000px, giving us a resolution of 1000x250 in the end.
 
 There's probably a much better way to handle this. Feel free to suggest a better way to handle images
