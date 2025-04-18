@@ -119,6 +119,13 @@ npm install --save-dev eslint
 npx eslint . --ext .js,.jsx,.ts,.tsx
 ```
 
+## TypeScript (Type Checking)
+
+```bash
+# We use `tsc --noEmit` to check types without generating output files
+npm run typecheck
+```
+
 This page highlights important processes and info on how to contribute to the site.
 
 ## Images on this website
