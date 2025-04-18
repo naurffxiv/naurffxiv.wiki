@@ -165,6 +165,8 @@ git push origin dev
 * https://sparkbox.com/foundry/semantic_commit_messages
 * https://www.conventionalcommits.org/en/v1.0.0/
 * https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository
+* https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases
+* https://docs.github.com/en/repositories/releasing-projects-on-github/viewing-your-repositorys-releases-and-tags
 * https://cli.github.com/manual/gh_release_create
 * https://dev.to/jonasbn/why-and-how-should-you-write-a-good-change-log-4kp0
 * https://docs.github.com/en/rest/git/tags?apiVersion=2022-11-28
