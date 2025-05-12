@@ -115,6 +115,23 @@ https://localhost:3000/api/auth/callback/discord
 
 This ensures both HTTP and HTTPS flows complete the OAuth handshake correctly.
 
+## 7. Update `.env` to Use HTTPS 
+
+Make sure to update your environment variables in `.env.local` or `.env` to reflect the `https://localhost:3000` base URL when running with HTTPS. This is critical for OAuth providers and secure cookies.
+
+```env
+# .env.local
+
+NEXTAUTH_URL=https://localhost:3000
+```
+
+If this is left as `http://localhost:3000`, **secure cookies will not be sent**, and you'll encounter issues like:
+
+* Session not persisting across requests
+* OAuth callback errors (e.g. Discord redirect mismatch)
+
 ---
+
+ 
 
 *For more on mkcert, see: [https://github.com/FiloSottile/mkcert](https://github.com/FiloSottile/mkcert)*
