@@ -117,3 +117,8 @@ To get your `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET`, and `BOT_TOKEN`, follo
   - Prod: `https://naurffxiv.com/api/auth/callback/discord`
 
 - **Bot Permissions**: The bot must be in the guild specified by `GUILD_ID` and must have the ability to view members/roles.
+
+###  Developer Setup Notes
+
+For instructions on running a local HTTPS server to test secure cookies and OAuth redirects in production mode, see the wiki guide:
+[Local HTTPS Setup for Production Build](https://github.com/naurffxiv/naurffxiv/wiki/Local-HTTPS-Setup-for-Production-Build)
