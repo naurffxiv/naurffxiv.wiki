@@ -1,4 +1,4 @@
-# Environment Setup
+## Environment Setup
 
 This guide details the environment variables required to run the `naurffxiv` application. These variables handle authentication, Discord integration, logging, and access control.
 
@@ -28,7 +28,7 @@ These variables are required for NextAuth.js to authenticate users via Discord. 
 | :--- | :--- |
 | `DISCORD_CLIENT_ID` | The **Application ID** from your Discord App's "OAuth2" settings. |
 | `DISCORD_CLIENT_SECRET` | The **Client Secret** from your Discord App's "OAuth2" settings. |
-| `BOT_TOKEN` | The **Token** for the associated Bot User. Used to fetch roles and member data. <br> **Note:** The bot requires the **Server Members Intent** enabled. |
+| `BOT_TOKEN` | The **Token** for the associated Bot User. Used to fetch roles, member data, and ban status. <br> **Note:** The bot requires the **Server Members Intent** enabled. |
 | `GUILD_ID` | The ID of the Discord Server (Guild) where roles and membership are checked. |
 
 ### 2. Discord Webhooks
@@ -108,6 +108,12 @@ To get your `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET`, and `BOT_TOKEN`, follo
    - In your Discord client, go to User Settings > Advanced and enable **Developer Mode**.
    - Right-click your server icon and select "Copy Server ID". This is your `GUILD_ID`.
 
+6. **Invite Bot**:
+   - In the Developer Portal, go to **OAuth2 > URL Generator**.
+   - Under **Scopes**, select `bot`.
+   - Under **Bot Permissions**, select **Ban Members** (required for `isUserBanned` check) and **View Channels**.
+   - Copy the generated URL and open it in your browser to invite the bot to your server.
+
 ---
 
 ## Important Notes
@@ -116,7 +122,11 @@ To get your `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET`, and `BOT_TOKEN`, follo
   - Local: `http://localhost:3000/api/auth/callback/discord`
   - Prod: `https://naurffxiv.com/api/auth/callback/discord`
 
-- **Bot Permissions**: The bot must be in the guild specified by `GUILD_ID` and must have the ability to view members/roles.
+- **OAuth Scopes**: The application automatically requests `identify` and `email` scopes. No manual configuration is needed in the portal for these, but the application relies on them.
+
+- **Bot Permissions**: The bot must be in the guild specified by `GUILD_ID`. It relies on the **Ban Members** permission to check if a user is banned, and **Server Members Intent** to fetch roles.
+
+
 
 ###  Developer Setup Notes
 
